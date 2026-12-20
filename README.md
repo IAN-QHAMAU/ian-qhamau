@@ -1,139 +1,84 @@
-<!-- =========================================================
-     IAN KAMAU | GITHUB PROFILE README
-     GitHub: ian-qhamau
-     ========================================================= -->
+<a href="https://ianqhamau.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg" />
+    <img src="assets/brand/header-light.svg" width="100%" alt="Ian Kamau. Designer, developer and data scientist in Nairobi. I design it. I build it. I measure what it does." />
+  </picture>
+</a>
 
+I build software that real organisations run on, and I check whether it works by measuring it.
 
-<!-- ========================= HEADER ========================= -->
+Three of my client sites are live in production, taking **M-Pesa and card payments** for a nonprofit, a services business and a craft shop. Beside that I'm studying for a **BSc in Data Science at the University of Nairobi**, I'm a **Frontend AI Engineering intern at FlyRank** (2026), and at **Qiskit Fall Fest Nairobi 2026** I ran a quantum circuit on IBM's 156-qubit *ibm_fez*.
 
-<p align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,50:16213E,100:1F6FEB&amp;height=180&amp;section=header&amp;text=BUILDING%20AT%20THE%20INTERSECTION%20OF%20DATA%2C%0AINTELLIGENCE%20AND%20TRUST&amp;fontSize=24&amp;fontColor=FFFFFF&amp;fontAlign=50&amp;fontAlignY=38&amp;desc=Data%20Science%20%C2%B7%20Cybersecurity%20%C2%B7%20Artificial%20Intelligence%20%C2%B7%20Web%20Development&amp;descSize=13&amp;descAlign=50&amp;descAlignY=67&amp;descColor=B8C7D9&amp;animation=fadeIn"
-    width="100%"
-    alt="Building at the intersection of data, intelligence and trust"
-  />
-</p>
+<br />
 
+## The two things I'm best at
 
-<!-- ========================= INTRO ========================= -->
-
-# Hi, I'm Ian Kamau
-
-**Data Science student at the University of Nairobi** interested in the space where data, intelligent systems, security, and software meet. 
-What I care about is not simply making something work.I want to understand **why it works, how it can fail, how it can be made safer, and whether it actually solves the problem it was built for**. That mindset has taken me across Data Science, Cybersecurity, Artificial Intelligence, Web Development, and systems that bring several of these areas together.
-
-
----
-
-# What I'm Interested In
-
-<table align="center">
+<table>
   <tr>
-    <td align="center" width="190">📊<br /><b>Data Science</b></td>
-    <td align="center" width="190">🤖<br /><b>Artificial Intelligence</b></td>
-    <td align="center" width="190">🛡️<br /><b>Cybersecurity</b></td>
-    <td align="center" width="190">🌐<br /><b>Web Development</b></td>
+    <td width="50%" valign="top">
+      <h3>01 · Turning how a business works into software it runs on</h3>
+      <p>Most of my clients ran on paper, WhatsApp and memory. I start with how the work happens today, design the flow in Figma, then build it with <b>payments that are verified on the server</b> and a handover guide the team can follow without me.</p>
+      <p><a href="https://ianqhamau.vercel.app/work/shee-digital.html">Shee Digital</a> went from bookings by message to <b>zero manual steps</b> between booking, payment and the confirmation email.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>02 · Data and AI that are honest about their limits</h3>
+      <p>My analyses end in a recommendation, not just a chart. When I add AI, I separate what a model <i>reads</i> from what it is allowed to <i>decide</i>, and I test how it fails before I trust it.</p>
+      <p>In <a href="https://ianqhamau.vercel.app/work/mifugo-ai.html">Mifugo AI</a>, Gemma reads a farmer's Swahili or Sheng and a rules engine makes the call, so every diagnosis can be checked. <b>It works offline.</b></p>
+    </td>
   </tr>
 </table>
 
----
+<br />
 
-# Technical Stack
+## Shipped and in use
 
-<p align="center">
-  <img src="assets/stack/python.svg" width="48" alt="Python" title="Python" />
-  <img src="assets/stack/r.svg" width="48" alt="R" title="R" />
-  <img src="assets/stack/javascript.svg" width="48" alt="JavaScript" title="JavaScript" />
-  <img src="assets/stack/typescript.svg" width="48" alt="TypeScript" title="TypeScript" />
-  <img src="assets/stack/c.svg" width="48" alt="C" title="C" />
-  <img src="assets/stack/pandas.svg" width="48" alt="Pandas" title="Pandas" />
-  <img src="assets/stack/numpy.svg" width="48" alt="NumPy" title="NumPy" />
-  <img src="assets/stack/scikit-learn.svg" width="48" alt="scikit-learn" title="scikit-learn" />
-  <img src="assets/stack/matplotlib.svg" width="48" alt="Matplotlib" title="Matplotlib" />
-  <img src="assets/stack/seaborn.svg" width="48" alt="Seaborn" title="Seaborn" />
-  <img src="assets/stack/jupyter.svg" width="48" alt="Jupyter" title="Jupyter" />
+<p>
+  <a href="https://sheedigital.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/shee-digital-dark.svg" /><img src="assets/work/shee-digital-light.svg" width="49%" alt="Shee Digital: bookings, payment and confirmation emails with nobody in the loop. 0 manual steps." /></picture></a>
+  <a href="https://www.royndungufoundation.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/roy-ndungu-foundation-dark.svg" /><img src="assets/work/roy-ndungu-foundation-light.svg" width="49%" alt="Roy Ndung'u Foundation: a nonprofit website with M-Pesa and card donations checked on the server." /></picture></a>
+  <a href="https://www.biboscrafts.shop/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/bibos-crafts-dark.svg" /><img src="assets/work/bibos-crafts-light.svg" width="49%" alt="Bibo's Crafts: a crochet shop with a builder offering 21 yarn colours." /></picture></a>
+  <a href="https://finwise-application.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/finwise-dark.svg" /><img src="assets/work/finwise-light.svg" width="49%" alt="FINWISE: personal finance for Kenya, 39 lessons in 12 courses." /></picture></a>
+  <a href="https://the-14.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/the-14-dark.svg" /><img src="assets/work/the-14-light.svg" width="49%" alt="THE 14: a live quiz for 14 phones and one Game Master, scored on the server." /></picture></a>
+  <a href="https://ianqhamau.vercel.app/work/mifugo-ai.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/mifugo-ai-dark.svg" /><img src="assets/work/mifugo-ai-light.svg" width="49%" alt="Mifugo AI: livestock triage in Swahili and Sheng that works offline." /></picture></a>
 </p>
 
-<p align="center">
-  <img src="assets/stack/html.svg" width="48" alt="HTML5" title="HTML5" />
-  <img src="assets/stack/css.svg" width="48" alt="CSS3" title="CSS3" />
-  <img src="assets/stack/nextjs.svg" width="48" alt="Next.js" title="Next.js" />
-  <img src="assets/stack/tailwind.svg" width="48" alt="Tailwind CSS" title="Tailwind CSS" />
-  <img src="assets/stack/streamlit.svg" width="48" alt="Streamlit" title="Streamlit" />
-  <img src="assets/stack/supabase.svg" width="48" alt="Supabase" title="Supabase" />
-  <img src="assets/stack/postgresql.svg" width="48" alt="PostgreSQL" title="PostgreSQL" />
-  <img src="assets/stack/sqlite.svg" width="48" alt="SQLite" title="SQLite" />
-</p>
+Each card opens the live product. The full story behind each one, from the problem to the decisions and what it does now, is on [my portfolio](https://ianqhamau.vercel.app/#work).
 
-<p align="center">
-  <img src="assets/stack/ubuntu.svg" width="48" alt="Ubuntu" title="Ubuntu" />
-  <img src="assets/stack/git.svg" width="48" alt="Git" title="Git" />
-  <img src="assets/stack/github.svg" width="48" alt="GitHub" title="GitHub" />
-  <img src="assets/stack/vscode.svg" width="48" alt="VS Code" title="VS Code" />
-  <img src="assets/stack/vercel.svg" width="48" alt="Vercel" title="Vercel" />
-  <img src="assets/stack/canva.svg" width="48" alt="Canva" title="Canva" />
-  <img src="assets/stack/google.svg" width="48" alt="Google Workspace" title="Google Workspace" />
-</p>
+**Also built:**
+[fliq](https://github.com/IAN-QHAMAU/fliq), a pocket movie house ·
+[Quantum Rock, Paper, Scissors](https://github.com/IAN-QHAMAU/qff26-quantum-rock-paper-scissors), run on real IBM hardware ·
+[Gridlock](https://github.com/IAN-QHAMAU/gridlock), with 77 tests that prove its Impossible mode never loses ·
+analyses of [personal finance](https://github.com/IAN-QHAMAU/personal_finance-EDA), [transport delays](https://github.com/IAN-QHAMAU/public-transport-delays_EDA), [student productivity](https://github.com/IAN-QHAMAU/student-productivity-EDA) and [114k Spotify tracks](https://github.com/IAN-QHAMAU/Spotify-tracks-EDA)
 
-<p align="center">
-  <b>🛡️ Cybersecurity</b><br />
-  Network Security &nbsp;·&nbsp; Threat Detection &nbsp;·&nbsp; Secure Practices
-</p>
+**Day to day I work in** TypeScript, Next.js and React · Supabase and PostgreSQL · Paystack and M-Pesa · Python, pandas and scikit-learn · Figma · Gemma and Ollama · Qiskit
 
-<p align="center">
-  <sub>Also: Paystack payments · third-party APIs · domain and deployment setup · UX/UI design</sub>
-</p>
+<br />
 
----
+## Activity
 
-# GitHub Activity
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg" />
+  <img src="assets/generated/activity-light.svg" width="100%" alt="My GitHub contributions over the last 12 months, drawn as a waveform with one bar per week." />
+</picture>
 
-<p align="center">
-  <img
-    src="https://github-stats-extended-frontend-nine-eosin.vercel.app/api?username=ian-qhamau&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github&include_all_commits=true"
-    alt="Ian's GitHub Statistics"
-  />
-</p>
+<sub>I draw this card myself. A small script in this repo redraws it from my GitHub data every morning, so it doesn't depend on anyone else's server.</sub>
 
-<p align="center">
-  <img
-    src="https://streak-stats.demolab.com?user=ian-qhamau&theme=tokyonight&hide_border=true"
-    alt="Ian's GitHub Streak"
-  />
-</p>
+<br />
 
-<p align="center">
-  <img
-    src="https://raw.githubusercontent.com/ian-qhamau/ian-qhamau/output/github-contribution-grid-snake-dark.svg"
-    alt="Snake animation"
-  />
-</p>
+## Off the clock
 
-## Beyond Tech
+There is a gap between the guitarist I hear in my head and the one who shows up when I actually pick up the guitar. I'm closing it, one wrong chord at a time.
 
-When I'm not coding, I like playing musical instruments.
+I'm also on a side quest to unlock perfect pitch: to hear a note and immediately know its government-issued name. That's what the stave up top is about.
 
-There is sometimes a noticeable difference between the musician I imagine I am and the musician that appears when I actually touch the instrument, especially the guitar.
+<br />
 
-I'm working on closing that gap.
+## Let's talk
 
----
+If you're hiring, or you have a process that's still running on paper and WhatsApp, I'd like to hear about it.
 
-# Connect With Me
+**[ianqhamau.vercel.app](https://ianqhamau.vercel.app/)** · [kamauian118@gmail.com](mailto:kamauian118@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ian-kamau-ai)
 
-- LinkedIn: [https://www.linkedin.com/in/ian-kamau-ai](https://www.linkedin.com/in/ian-kamau-ai)
-- Portfolio: [https://ian-kamau-portfolio.vercel.app](https://ian-kamau-portfolio.vercel.app)
-- Email: [kamauian118@gmail.com](mailto:kamauian118@gmail.com)
-
-
----
-
-<!-- ========================= FOOTER ========================= -->
-
-<p align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1F6FEB,50:16213E,100:0D1117&amp;height=80&amp;section=footer&amp;animation=fadeIn"
-    width="100%"
-    alt=""
-  />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/footer-dark.svg" />
+  <img src="assets/brand/footer-light.svg" width="100%" alt="" />
+</picture>

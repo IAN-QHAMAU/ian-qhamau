@@ -1,0 +1,44 @@
+name: Redraw activity card
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every morning, 06:17 Nairobi time
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/activity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw the card from this year's contributions
+        run: node scripts/activity.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save it if anything changed
+        run: |
+          git add assets/generated
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw activity card"
+          git push
