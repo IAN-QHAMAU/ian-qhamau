@@ -86,7 +86,6 @@ const work = [
   ['bibos-crafts', 'Bibo’s Crafts', 'A crochet shop where you choose the yarn for every part of the piece.', 'CLIENT · 2026'],
   ['the-14', 'THE 14', 'A live quiz for up to 14 phones, run by one Game Master.', 'REAL-TIME · 2026'],
   ['finwise', 'FINWISE', 'Personal finance for Kenya: learn it, then test a decision before you make it.', 'PRODUCT · 2026'],
-  ['dev-playbook', 'dev-playbook', 'How I build, written down: 33 skills drawn from 53 of my own repos.', 'HOW I WORK'],
 ];
 
 function row([, title, desc, kind], i, t) {

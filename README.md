@@ -25,7 +25,6 @@ What I'm best at:
 <a href="https://www.biboscrafts.shop/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/02-bibos-crafts-dark.svg" /><img src="assets/work/02-bibos-crafts-light.svg" width="100%" alt="02. Bibo's Crafts: a crochet shop where you choose the yarn for every part of the piece. Client, 2026." /></picture></a>
 <a href="https://the-14.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/03-the-14-dark.svg" /><img src="assets/work/03-the-14-light.svg" width="100%" alt="03. THE 14: a live quiz for up to 14 phones, run by one Game Master. Real-time, 2026." /></picture></a>
 <a href="https://finwise-application.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/04-finwise-dark.svg" /><img src="assets/work/04-finwise-light.svg" width="100%" alt="04. FINWISE: personal finance for Kenya. Learn it, then test a decision before you make it. Product, 2026." /></picture></a>
-<a href="https://github.com/IAN-QHAMAU/dev-playbook"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/05-dev-playbook-dark.svg" /><img src="assets/work/05-dev-playbook-light.svg" width="100%" alt="05. dev-playbook: how I build, written down. 33 skills drawn from 53 of my own repos." /></picture></a>
 
 Each row opens the live project. The full stories are on [ianqhamau.vercel.app](https://ianqhamau.vercel.app/#work).
 
