@@ -1,173 +1,113 @@
-// Builds the header, the project cards and the footer, in a dark and a light version.
+// Builds the images that only change when I change them: the header, the toolkit and the
+// selected-work rows, each in a dark and a light version.
 // Run with: node scripts/build-brand.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { themes, fontCSS, stacks, esc, reducedMotion } from './brand.mjs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { themes, fontCSS, stacks, esc, baseCSS, svg } from './brand.mjs';
 
-const out = (path, svg) => {
+const icons = JSON.parse(readFileSync(new URL('./icons.json', import.meta.url)));
+const save = (path, text) => {
   mkdirSync(path.split('/').slice(0, -1).join('/'), { recursive: true });
-  writeFileSync(path, svg.replace(/\n\s*/g, '\n').trim() + '\n');
+  writeFileSync(path, text);
 };
 
 /* ---------------------------------------------------------------- header */
-// A stave whose notes climb like a line chart: design, build, measure.
-function header(t) {
-  const W = 1280, H = 360;
-  const staffTop = 120, gap = 25, x0 = 760, x1 = 1216;
-  const steps = [1, 3, 2, 5, 4, 6, 5, 8, 9]; // positions on the stave, counted up from the bottom line
-  const notes = steps.map((s, i) => ({ x: 800 + i * 47.5, y: staffTop + 4 * gap - s * (gap / 2), up: s < 4 }));
-  const last = notes.length - 1;
-
-  const staff = [0, 1, 2, 3, 4]
-    .map((i) => `<line x1="${x0}" x2="${x1}" y1="${staffTop + i * gap}" y2="${staffTop + i * gap}" stroke="${t.line}" stroke-width="1.5"/>`)
-    .join('');
-  const line = notes.map((n) => `${n.x},${n.y}`).join(' ');
-  const heads = notes
-    .map((n, i) => {
-      const stem = n.up
-        ? `<line x1="${n.x + 10}" x2="${n.x + 10}" y1="${n.y - 2}" y2="${n.y - 58}" stroke="${t.text}" stroke-width="2"/>`
-        : `<line x1="${n.x - 10}" x2="${n.x - 10}" y1="${n.y + 2}" y2="${n.y + 58}" stroke="${t.text}" stroke-width="2"/>`;
-      const fill = i === last ? t.mint : t.text;
-      return `<g class="n" style="animation-delay:${0.5 + i * 0.22}s">${stem}<ellipse cx="${n.x}" cy="${n.y}" rx="11" ry="8" transform="rotate(-20 ${n.x} ${n.y})" fill="${fill}"/></g>`;
-    })
-    .join('');
-  const tag = (i, word, color) =>
-    `<text x="${notes[i].x}" y="300" text-anchor="middle" class="mono" fill="${color}" font-size="14">${word}</text>`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">
-<title id="t">Ian Kamau</title>
-<desc id="d">Designer, developer and data scientist in Nairobi. I design it. I build it. I measure what it does.</desc>
-<style>${fontCSS('display', 'heading', 'mono')}
-.mono{font-family:${stacks.mono};letter-spacing:.08em}
-.chart{stroke-dasharray:700;animation:draw 2.4s cubic-bezier(.6,0,.2,1) .4s both}
-.n{animation:pop .5s ease-out both}
-.glow{transform-box:fill-box;transform-origin:center;animation:glow 3.2s ease-in-out 3s infinite;opacity:0}
-@keyframes draw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes glow{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.35;transform:scale(1.4)}}
-${reducedMotion}</style>
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="28" fill="${t.bg}" stroke="${t.line}" stroke-width="2"/>
-<text x="64" y="80" class="mono" fill="${t.muted}" font-size="15">NAIROBI · DESIGNER, DEVELOPER &amp; DATA SCIENTIST</text>
-<text x="1216" y="80" text-anchor="end" class="mono" fill="${t.faint}" font-size="15">A4 = 440 Hz</text>
-<text x="58" y="196" font-family="${stacks.display}" font-weight="800" font-size="112" letter-spacing="-3" fill="${t.text}">Ian Kamau</text>
-<text x="64" y="252" font-family="${stacks.heading}" font-weight="600" font-size="27" fill="${t.muted}">I design it. I build it. I <tspan fill="${t.mint}">measure</tspan> what it does.</text>
-<text x="64" y="300" class="mono" fill="${t.faint}" font-size="14">BSc DATA SCIENCE · UNIVERSITY OF NAIROBI</text>
-${staff}
-<polyline class="chart" points="${line}" fill="none" stroke="${t.mint}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
-<circle class="glow" cx="${notes[last].x}" cy="${notes[last].y}" r="18" fill="${t.mint}"/>
-${heads}
-${tag(0, 'design', t.muted)}${tag(4, 'build', t.muted)}${tag(last, 'measure', t.mint)}
-</svg>`;
+// A line that starts as noise and settles into one clean note: A4, 440 Hz.
+function wave(x0, x1, mid) {
+  const pts = [];
+  for (let x = 0; x <= x1 - x0; x += 2) {
+    const p = x / (x1 - x0);
+    const settle = p * p * (3 - 2 * p);
+    const noise = (1 - settle) ** 1.4 * (11 * Math.sin(x / 6.1) + 8 * Math.sin(x / 2.9 + 1.3) + 6 * Math.sin(x / 11.7 + 2.1));
+    const tone = 24 * settle * Math.sin((2 * Math.PI * x) / 38);
+    pts.push(`${(x0 + x).toFixed(1)},${(mid + noise + tone).toFixed(1)}`);
+  }
+  return 'M' + pts.join('L');
 }
 
-/* ----------------------------------------------------------------- cards */
+function header(t) {
+  const W = 1280, H = 250;
+  return svg({
+    w: W, h: H,
+    title: 'Ian Kamau',
+    desc: 'Designer and developer in Nairobi. I build websites and systems that do real work.',
+    css: fontCSS('display', 'body', 'mono') + baseCSS(t) +
+      '.wave{stroke-dasharray:1;animation:draw 3.2s cubic-bezier(.5,0,.2,1) .3s both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}',
+    body: `<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="${t.faint}" stop-opacity=".5"/><stop offset=".55" stop-color="${t.faint}"/><stop offset="1" stop-color="${t.accent}"/></linearGradient></defs>
+<text x="4" y="58" class="mono" font-size="15" fill="${t.muted}">DESIGNER &amp; DEVELOPER · NAIROBI</text>
+<text x="0" y="158" font-family="${stacks.display}" font-weight="800" font-size="104" letter-spacing="-3" fill="${t.ink}">Ian Kamau</text>
+<text x="4" y="212" font-family="${stacks.body}" font-size="26" fill="${t.muted}">I build websites and systems that do real work.</text>
+<path class="wave" pathLength="1" d="${wave(760, 1276, 118)}" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1276" y="176" text-anchor="end" class="mono fade" style="animation-delay:3.2s" font-size="14" fill="${t.accent}">A4 · 440 Hz</text>`,
+  });
+}
+
+/* --------------------------------------------------------------- toolkit */
+// Seven tools in the order a project moves through them, from the first screen to launch.
+const kit = [
+  ['Figma', 'Figma', 'DESIGN'],
+  ['JavaScript', 'HTML, CSS, JS', 'LIGHT SITES'],
+  ['TypeScript', 'TypeScript', 'APPS'],
+  ['Next.js', 'Next.js', 'APPS'],
+  ['Supabase', 'Supabase', 'DATA + AUTH'],
+  ['pay', 'Paystack, M-Pesa', 'PAYMENTS'],
+  ['Vercel', 'Vercel', 'LAUNCH'],
+];
+// No logo exists for mobile money, so a phone with a tick stands in for it.
+const payIcon = (c) =>
+  `<rect x="6" y="1.5" width="12" height="21" rx="2.6" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M9 12.2l2.2 2.2L15.2 10" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="19.2" r=".9" fill="${c}"/>`;
+
+function toolkit(t) {
+  const W = 1280, H = 176, col = W / kit.length, size = 40;
+  const cells = kit
+    .map(([icon, name, role], i) => {
+      const cx = col * i + col / 2;
+      const glyph = icon === 'pay' ? payIcon(t.ink) : `<path d="${icons[icon]}" fill="${t.ink}"/>`;
+      const s = size / 24;
+      const arrow = i < kit.length - 1
+        ? `<path d="M${col * (i + 1) - 3} 44l6 6-6 6" fill="none" stroke="${t.faint}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+        : '';
+      return `<g class="fade" style="animation-delay:${(i * 0.12).toFixed(2)}s"><g transform="translate(${cx - size / 2} ${30}) scale(${s})">${glyph}</g>
+<text x="${cx}" y="116" text-anchor="middle" font-family="${stacks.body}" font-size="19" fill="${t.ink}">${esc(name)}</text>
+<text x="${cx}" y="144" text-anchor="middle" class="mono" font-size="13" fill="${t.muted}">${role}</text></g>${arrow}`;
+    })
+    .join('\n');
+  return svg({
+    w: W, h: H,
+    title: 'Toolkit',
+    desc: kit.map(([, n, r]) => `${n} for ${r.toLowerCase()}`).join(', ') + '.',
+    css: fontCSS('body', 'mono') + baseCSS(t),
+    body: cells,
+  });
+}
+
+/* ------------------------------------------------------------ work rows */
 const work = [
-  {
-    id: 'shee-digital',
-    kind: 'CLIENT SYSTEM · 2025',
-    status: 'in production',
-    title: 'Shee Digital',
-    desc: ['Bookings, payment and confirmation emails,', 'with nobody in the loop.'],
-    metric: '0',
-    note: ['manual steps between', 'booking and confirmation'],
-  },
-  {
-    id: 'roy-ndungu-foundation',
-    kind: 'CLIENT WEBSITE · 2025',
-    status: 'in production',
-    title: 'Roy Ndung’u Foundation',
-    desc: ['A home online for a nonprofit that people', 'can trust with a donation.'],
-    metric: 'M-Pesa',
-    note: ['and card donations,', 'checked on the server'],
-  },
-  {
-    id: 'bibos-crafts',
-    kind: 'CLIENT STORE · 2026',
-    status: 'in production',
-    title: 'Bibo’s Crafts',
-    desc: ['A shop for handmade crochet, with a builder', 'that lets you pick the yarn for every part.'],
-    metric: '21',
-    note: ['yarn colours in the', 'Yarn Bar builder'],
-  },
-  {
-    id: 'finwise',
-    kind: 'PRODUCT · 2026',
-    status: 'live',
-    title: 'FINWISE',
-    desc: ['Personal finance for Kenya: see where money', 'goes, and test a decision before making it.'],
-    metric: '39',
-    note: ['lessons in 12 courses,', 'with Kenyan examples'],
-  },
-  {
-    id: 'the-14',
-    kind: 'REAL-TIME APP · 2026',
-    status: 'live',
-    title: 'THE 14',
-    desc: ['A live quiz on up to 14 phones. Answers stay', 'hidden until the Game Master reveals them.'],
-    metric: '14',
-    note: ['players and one Game Master,', 'scored on the server'],
-  },
-  {
-    id: 'mifugo-ai',
-    kind: 'AI · HACKATHON · 2026',
-    status: 'live',
-    title: 'Mifugo AI',
-    desc: ['Livestock triage in Swahili and Sheng.', 'Gemma reads the symptoms, rules decide.'],
-    metric: 'Offline',
-    note: ['works with no', 'internet at all'],
-  },
+  ['shee-digital', 'Shee Digital', 'Bookings, payment and confirmation emails, with nobody in the loop.', 'CLIENT · 2025'],
+  ['bibos-crafts', 'Bibo’s Crafts', 'A crochet shop where you choose the yarn for every part of the piece.', 'CLIENT · 2026'],
+  ['the-14', 'THE 14', 'A live quiz for up to 14 phones, run by one Game Master.', 'REAL-TIME · 2026'],
+  ['finwise', 'FINWISE', 'Personal finance for Kenya: learn it, then test a decision before you make it.', 'PRODUCT · 2026'],
+  ['dev-playbook', 'dev-playbook', 'How I build, written down: 33 skills drawn from 53 of my own repos.', 'HOW I WORK'],
 ];
 
-// Rough advance widths for Inter Tight ExtraBold, in em, to place the note beside the big number.
-const wide = (s, size) =>
-  [...s].reduce((w, c) => w + (/[0-9]/.test(c) ? 0.6 : /[A-Z]/.test(c) ? 0.66 : c === '-' ? 0.4 : 0.5), 0) * size;
-
-function card(c, t) {
-  const W = 640, H = 330;
-  const metricSize = 68;
-  const noteX = 40 + wide(c.metric, metricSize) + 26;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">
-<title id="t">${esc(c.title)}</title>
-<desc id="d">${esc(c.desc.join(' '))} ${esc(c.metric)} ${esc(c.note.join(' '))}.</desc>
-<style>${fontCSS('display', 'heading', 'body', 'mono')}
-.mono{font-family:${stacks.mono};letter-spacing:.08em}
-.dot{animation:blink 2.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.35}}
-${reducedMotion}</style>
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="24" fill="${t.bg}" stroke="${t.line}" stroke-width="2"/>
-<text x="40" y="56" class="mono" fill="${t.muted}" font-size="13">${esc(c.kind)}</text>
-<text x="${W - 40}" y="56" text-anchor="end" class="mono" fill="${t.mint}" font-size="13">${esc(c.status)}</text>
-<circle class="dot" cx="${W - 40 - c.status.length * 8.6 - 14}" cy="51.5" r="4.5" fill="${t.mint}"/>
-<text x="38" y="114" font-family="${stacks.heading}" font-weight="600" font-size="38" letter-spacing="-.5" fill="${t.text}">${esc(c.title)}</text>
-<text font-family="${stacks.body}" font-size="18" fill="${t.muted}">${c.desc
-    .map((l, i) => `<tspan x="40" y="${154 + i * 27}">${esc(l)}</tspan>`)
-    .join('')}</text>
-<line x1="40" x2="${W - 40}" y1="222" y2="222" stroke="${t.line}" stroke-width="1.5"/>
-<text x="37" y="292" font-family="${stacks.display}" font-weight="800" font-size="${metricSize}" letter-spacing="-2" fill="${t.wineText}">${esc(c.metric)}</text>
-<text class="mono" font-size="13" fill="${t.muted}">${c.note
-    .map((l, i) => `<tspan x="${noteX}" y="${264 + i * 22}">${esc(l)}</tspan>`)
-    .join('')}</text>
-</svg>`;
+function row([, title, desc, kind], i, t) {
+  const W = 1280, H = 124;
+  return svg({
+    w: W, h: H,
+    title,
+    desc,
+    css: fontCSS('heading', 'body', 'mono') + baseCSS(t),
+    body: `<line x1="0" x2="${W}" y1="1" y2="1" stroke="${t.line}" stroke-width="2"/>
+<text x="0" y="62" class="mono" font-size="18" fill="${t.accent}">${String(i + 1).padStart(2, '0')}</text>
+<text x="64" y="62" font-family="${stacks.heading}" font-weight="600" font-size="32" letter-spacing="-.3" fill="${t.ink}">${esc(title)}</text>
+<text x="64" y="100" font-family="${stacks.body}" font-size="21" fill="${t.muted}">${esc(desc)}</text>
+<text x="${W}" y="60" text-anchor="end" class="mono" font-size="14" fill="${t.muted}">${esc(kind)}</text>`,
+  });
 }
 
-/* ---------------------------------------------------------------- footer */
-// The stave from the header, closed with a final barline.
-function footer(t) {
-  const W = 1280, H = 132, top = 30, gap = 12, end = 1236;
-  const staff = [0, 1, 2, 3, 4]
-    .map((i) => `<line x1="44" x2="${end}" y1="${top + i * gap}" y2="${top + i * gap}" stroke="${t.line}" stroke-width="1.2"/>`)
-    .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="End of page">
-<style>${fontCSS('mono')}.mono{font-family:${stacks.mono};letter-spacing:.08em}</style>
-${staff}
-<rect x="${end - 14}" y="${top}" width="2.5" height="${gap * 4}" fill="${t.muted}"/>
-<rect x="${end - 7}" y="${top}" width="7" height="${gap * 4}" fill="${t.muted}"/>
-<text x="44" y="${top + gap * 4 + 34}" class="mono" fill="${t.faint}" font-size="14">MADE IN NAIROBI · KEPT IN TUNE BY A GITHUB ACTION</text>
-</svg>`;
-}
-
+rmSync('assets/work', { recursive: true, force: true });
 for (const [name, t] of Object.entries(themes)) {
-  out(`assets/brand/header-${name}.svg`, header(t));
-  out(`assets/brand/footer-${name}.svg`, footer(t));
-  for (const c of work) out(`assets/work/${c.id}-${name}.svg`, card(c, t));
+  save(`assets/brand/header-${name}.svg`, header(t));
+  save(`assets/brand/toolkit-${name}.svg`, toolkit(t));
+  work.forEach((w, i) => save(`assets/work/${String(i + 1).padStart(2, '0')}-${w[0]}-${name}.svg`, row(w, i, t)));
 }
-console.log('built header, footer and', work.length, 'cards, dark and light');
+console.log('built header, toolkit and', work.length, 'work rows, dark and light');

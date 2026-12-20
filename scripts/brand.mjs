@@ -1,4 +1,13 @@
-// Shared look for every image in this profile: colours and fonts from ianqhamau.vercel.app.
+// One quiet system for every image in this profile.
+//
+// Colour: black and white only. Greys for everything, and full black (light mode)
+// or full white (dark mode) for the one thing that should stand out.
+// Contrast on GitHub's backgrounds (#0d1117 dark, #ffffff light):
+//   ink 16.2 / 18.4   muted 6.8 / 6.4   (both pass AA for text)
+//   faint, line   borders and empty cells only, never text
+//
+// Type: three families, three jobs. Inter Tight for names, Inter for reading,
+// JetBrains Mono for labels and numbers. Subset and embedded so they render everywhere.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -7,30 +16,23 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 export const themes = {
   dark: {
-    bg: '#0E0C0D',
-    surface: '#171214',
-    line: '#2E2629',
-    text: '#F4F0EB',
-    muted: '#A1979A',
-    faint: '#5E5558',
-    wine: '#6D1A2F',
-    wineText: '#E0728C', // wine, lifted so it reads on near-black
-    mint: '#7FCB9A',
+    ink: '#EDEDED',
+    muted: '#9B9B9B',
+    faint: '#4B4B4B',
+    line: '#262626',
+    accent: '#FFFFFF',
+    ramp: ['#1C1C1C', '#3D3D3D', '#6E6E6E', '#A6A6A6', '#EDEDED'],
   },
   light: {
-    bg: '#F7F3EE',
-    surface: '#FFFFFF',
-    line: '#E4DCD5',
-    text: '#171214',
-    muted: '#6B6265',
-    faint: '#B9AFA9',
-    wine: '#6D1A2F',
-    wineText: '#6D1A2F',
-    mint: '#2E8752', // mint, darkened so it reads on cream
+    ink: '#141414',
+    muted: '#5F5F5F',
+    faint: '#B3B3B3',
+    line: '#E7E7E7',
+    accent: '#000000',
+    ramp: ['#EEEEEE', '#C8C8C8', '#919191', '#575757', '#141414'],
   },
 };
 
-// Fonts are subset to plain Latin and embedded, so the text looks the same on every machine.
 const font = (file) => readFileSync(join(here, 'fonts', file)).toString('base64');
 const faces = {
   display: ['Ian Display', 'intertight-800.woff2', 800],
@@ -58,6 +60,18 @@ export const stacks = {
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Anything that moves stays still for people who ask their system for less motion.
-export const reducedMotion =
-  '@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}';
+// Base CSS every image shares. Animations only ever fade or draw in, and stay still
+// for anyone whose system asks for less motion.
+export const baseCSS = (t) =>
+  `.mono{font-family:${stacks.mono};letter-spacing:.06em}` +
+  `.fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0}to{opacity:1}}` +
+  `@media (prefers-reduced-motion: reduce){*{animation:none!important}}`;
+
+export function svg({ w, h, title, desc = '', css = '', body }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t${desc ? ' d' : ''}">
+<title id="t">${esc(title)}</title>${desc ? `\n<desc id="d">${esc(desc)}</desc>` : ''}
+<style>${css}</style>
+${body}
+</svg>
+`;
+}

@@ -1,4 +1,4 @@
-name: Redraw activity card
+name: Redraw GitHub cards
 
 on:
   schedule:
@@ -6,14 +6,14 @@ on:
   push:
     paths:
       - "scripts/**"
-      - ".github/workflows/activity.yml"
+      - ".github/workflows/github-cards.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: activity-${{ github.ref }}
+  group: cards-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,8 +26,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Draw the card from this year's contributions
-        run: node scripts/activity.mjs
+      - name: Draw the cards from my GitHub data
+        run: node scripts/github-cards.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -40,5 +40,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Redraw activity card"
+          git commit -m "Redraw GitHub cards"
           git push
