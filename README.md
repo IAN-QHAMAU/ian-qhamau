@@ -42,7 +42,7 @@ Each row opens the live project. The full stories are on [ianqhamau.vercel.app](
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages-dark.svg" />
-  <img src="assets/generated/languages-light.svg" width="48%" alt="The languages in my public repositories, by size of code." />
+  <img src="assets/generated/languages-light.svg" width="48%" alt="The languages across my public repositories, with each repository counted once." />
 </picture>
 &nbsp;&nbsp;&nbsp;
 <picture>

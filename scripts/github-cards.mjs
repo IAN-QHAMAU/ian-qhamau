@@ -37,7 +37,8 @@ async function fetchData() {
     ),
     repos: u.repositories.nodes.map((r) => ({
       name: r.name,
-      description: r.description || '',
+      // Keep the cards black and white: no emoji from repo descriptions.
+      description: (r.description || '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim(),
       pushedAt: r.pushedAt,
       language: r.primaryLanguage?.name || '',
       languages: r.languages.edges.map((e) => ({ name: e.node.name, size: e.size })),
@@ -133,9 +134,14 @@ ${cols}
 
 function languages(data, t) {
   const W = 620, H = 316;
+  // Every repo counts once, split by its own mix of languages, so one repo with a huge
+  // generated file (an exported report, a bundled library) can't drown out the rest.
   const sizes = new Map();
-  for (const r of data.repos)
-    for (const l of r.languages) if (!SKIP_LANGUAGES.has(l.name)) sizes.set(l.name, (sizes.get(l.name) || 0) + l.size);
+  for (const r of data.repos) {
+    const langs = r.languages.filter((l) => !SKIP_LANGUAGES.has(l.name));
+    const repoTotal = langs.reduce((s, l) => s + l.size, 0);
+    for (const l of langs) sizes.set(l.name, (sizes.get(l.name) || 0) + l.size / repoTotal);
+  }
   const total = [...sizes.values()].reduce((a, b) => a + b, 0) || 1;
   let list = [...sizes].sort((a, b) => b[1] - a[1]).map(([name, size]) => ({ name, share: size / total }));
   if (list.length > 5) list = [...list.slice(0, 5), { name: 'Other', share: list.slice(5).reduce((s, l) => s + l.share, 0) }];
@@ -161,10 +167,10 @@ function languages(data, t) {
 
   return svg({
     w: W, h: H,
-    title: 'Languages in my public repositories',
+    title: 'Languages across my public repositories, each repository counted once',
     desc: list.map((l) => `${l.name} ${(l.share * 100).toFixed(1)}%`).join(', ') + '.',
     css: fontCSS('body', 'mono') + baseCSS(t),
-    body: `<text x="0" y="30" class="mono" font-size="14" fill="${t.muted}">LANGUAGES · BY SIZE OF CODE</text>
+    body: `<text x="0" y="30" class="mono" font-size="14" fill="${t.muted}">LANGUAGES · EACH REPO COUNTS ONCE</text>
 <clipPath id="c"><rect x="0" y="64" width="${W}" height="12" rx="6"/></clipPath>
 <g clip-path="url(#c)" class="fade">${bar}</g>
 ${rows}`,
