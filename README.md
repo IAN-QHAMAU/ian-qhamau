@@ -12,8 +12,6 @@ What I'm best at:
 - **Turning how a small business actually runs into software it can run on.** Bookings, payments and the confirmation that follows, without anyone chasing it on WhatsApp.
 - **Designing it so the owner can use it without me.** Admin screens that open on today's numbers, with no manual needed.
 
-Right now I'm a Frontend AI Engineering intern at FlyRank.
-
 <br />
 
 <picture>
